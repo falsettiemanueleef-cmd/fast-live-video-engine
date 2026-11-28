@@ -49,3 +49,17 @@ The workflow `FAST LIVE - Four-scene Short` renders an original four-scene verti
 - Artifact: `fastlive-four-scene-short`, retained for 2 days.
 
 The workflow is configured and will run on the workflow-file push. Do not treat it as verified until its run logs, MP4 streams, and uploaded artifact have been inspected. No publishing step is included.
+
+
+## Export standard for YouTube Shorts and TikTok (2026-11-28)
+
+The production export profile is **MP4, 1080×1920 (9:16), H.264, yuv420p, AAC, constant 30 FPS (CFR), faststart**. TikTok rejected the first comic pilot at 15 FPS (reported supported range: 23–60 FPS); YouTube published it. `scripts/render.py` now renders at 30 FPS, normalizes final scene timing, and rejects incorrect frame rates, dimensions or codecs with ffprobe before delivering the output. The older voice-based test scripts already request 30 FPS and remain historical tests, not the current comic format.
+
+For externally rendered comic shorts (original illustrations, readable Italian speech balloons, original/licensed music, no voice, no product advertising), apply the same export profile before scheduling, e.g.:
+
+```bash
+ffmpeg -i comic-source.mp4 -vf "fps=30,scale=1080:1920:force_original_aspect_ratio=decrease,pad=1080:1920:(ow-iw)/2:(oh-ih)/2,setsar=1,format=yuv420p" -r 30 -fps_mode cfr -c:v libx264 -preset veryfast -crf 21 -c:a aac -b:a 128k -movflags +faststart comic-social.mp4
+ffprobe -v error -show_entries stream=codec_type,codec_name,pix_fmt,width,height,r_frame_rate,avg_frame_rate -of json comic-social.mp4
+```
+
+Require both frame-rate fields to be 30/1 and both video/audio streams to be present. Do not publish a file that fails validation. The renderer update does not itself configure automatic social publishing or replace the legacy voice-based storyboard with a comic generator.
