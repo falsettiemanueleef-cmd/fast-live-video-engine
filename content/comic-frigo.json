@@ -1,0 +1,24 @@
+{
+  "title": "Io e il frigorifero",
+  "scene_seconds": 5,
+  "scenes": [
+    {
+      "text": "Magari c'è qualcosa di buono!",
+      "caption": "Ore 22:00",
+      "mood": "hope",
+      "open": true
+    },
+    {
+      "text": "Niente. Riprovo tra cinque minuti.",
+      "caption": "Ore 22:05",
+      "mood": "sad",
+      "open": true
+    },
+    {
+      "text": "Ma perché non si aggiorna?!",
+      "caption": "Il frigo non è un'app.",
+      "mood": "shock",
+      "open": true
+    }
+  ]
+}
