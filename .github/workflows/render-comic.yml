@@ -1,0 +1,30 @@
+name: Render FAST LIVE Comic
+on:
+  workflow_dispatch:
+    inputs:
+      brief:
+        description: Comic JSON path
+        required: true
+        default: content/comic-frigo.json
+permissions:
+  contents: read
+jobs:
+  comic:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg fonts-dejavu-core
+      - run: pip install Pillow
+      - name: Render and validate comic MP4
+        env:
+          BRIEF: ${{ inputs.brief }}
+        run: python scripts/render_comic.py "$BRIEF" --output fast-live-comic.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fast-live-comic
+          path: fast-live-comic.mp4
+          retention-days: 2
